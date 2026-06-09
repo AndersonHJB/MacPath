@@ -1,0 +1,60 @@
+name: MacPath
+options:
+  bundleIdPrefix: com.macpath
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    # 本地 / 无开发者账号：使用 ad-hoc 临时签名（"-"），可在本机直接构建运行。
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+
+targets:
+  MacPath:
+    type: application
+    platform: macOS
+    sources:
+      - path: MacPath
+        excludes:
+          - "make_icon.py"
+      - Shared
+    settings:
+      base:
+        PRODUCT_NAME: MacPath
+        PRODUCT_BUNDLE_IDENTIFIER: com.macpath.app
+        INFOPLIST_FILE: MacPath/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MacPath/MacPath.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: FinderExtension
+        embed: true
+
+  FinderExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - FinderExtension
+      - Shared
+    settings:
+      base:
+        PRODUCT_NAME: FinderExtension
+        PRODUCT_MODULE_NAME: FinderExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.macpath.app.FinderExtension
+        INFOPLIST_FILE: FinderExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FinderExtension/FinderExtension.entitlements
+
+schemes:
+  MacPath:
+    build:
+      targets:
+        MacPath: all
+    run:
+      config: Release

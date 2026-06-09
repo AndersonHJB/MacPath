@@ -1,0 +1,16 @@
+# XcodeGen 生成物 / 构建产物
+App/MacPath.xcodeproj/
+App/build/
+QuickAction/build/
+dist/
+
+# macOS
+.DS_Store
+
+# Xcode 用户数据
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# 本地 agent / 编辑器设置
+.claude/
